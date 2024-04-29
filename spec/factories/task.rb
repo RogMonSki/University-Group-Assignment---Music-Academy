@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :task do
-    name { "Task Name" }
+    sequence(:name) { |n| "Task Name #{n}" }  # Generates a unique name for each task
     description { "Task Description" }
     deadline { Date.tomorrow }
     recording_boolean { false }

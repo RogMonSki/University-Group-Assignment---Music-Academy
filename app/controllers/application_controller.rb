@@ -10,6 +10,14 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!
   before_action :configure_permitted_parameters, if: :devise_controller?
 
+  rescue_from CanCan::AccessDenied do |exception|
+    respond_to do |format|
+      format.json { head :forbidden }
+      format.html { redirect_to main_app.root_path, alert: exception.message }
+    end
+  end
+
+
   #redirects user to their specific dashboard when they login successfully
   def after_sign_in_path_for(current_user)
     case current_user.role
