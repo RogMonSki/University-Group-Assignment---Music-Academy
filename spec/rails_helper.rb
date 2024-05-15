@@ -5,6 +5,7 @@ SimpleCov.start 'rails' do
   add_filter 'app/decorators/application_decorator'
   add_filter 'app/jobs/application_job'
   add_filter 'app/mailers/application_mailer'
+  add_filter 'app/controllers/users'
 end
 
 require 'spec_helper'

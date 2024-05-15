@@ -51,11 +51,6 @@ class User < ApplicationRecord
   validates :password, format: { with: /\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, message: "must include at least one lowercase letter, one uppercase letter, and one digit" }, confirmation: true, allow_blank: true
   validates :role, presence: true
   validate :password_presence
-
-  # Avatars
-  has_many_attached :avatar do |attachable|
-    attachable.variant :thumb, resize_to_limit: [300, 300]
-  end
   
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
