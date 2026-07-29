@@ -1,3 +1,6 @@
+# Note
+This project has been imported from GitLab and therefore details about the repository may not be accurate.
+
 # README
 
 This README would normally document whatever steps are necessary to get the
